@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YONG — Small-Batch Custom Manufacturing for European Industry</title>
+<meta name="description" content="Custom cold-coiled springs from a verified Chinese factory. Small batch, fast sampling, direct factory access. No trading company markup.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f0f0f;
+    --ink-mid: #3a3a3a;
+    --ink-light: #7a7a7a;
+    --ink-faint: #b8b8b8;
+    --paper: #f8f6f1;
+    --paper-warm: #f0ede6;
+    --paper-dark: #e8e4db;
+    --steel: #1c3d6e;
+    --steel-mid: #2d5a9e;
+    --steel-light: #dce8f5;
+    --rust: #c4621a;
+    --rule: #d4cfc6;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --max: 1120px;
+    --gap: clamp(24px, 4vw, 56px);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--paper);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 var(--gap);
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--steel);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--steel); }
+  .nav-cta {
+    background: var(--steel);
+    color: #fff !important;
+    padding: 8px 20px;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--steel-mid); color: #fff !important; }
+
+  /* ── LAYOUT ── */
+  section { padding: clamp(80px, 10vw, 140px) var(--gap); }
+  .container { max-width: var(--max); margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--steel-mid);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--steel-mid);
+    opacity: 0.4;
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  p { color: var(--ink-mid); margin-bottom: 16px; font-size: 1.05rem; }
+  p:last-child { margin-bottom: 0; }
+
+  hr { border: none; border-top: 1px solid var(--rule); margin: 60px 0; }
+
+  /* ── BUTTONS ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary { background: var(--steel); color: #fff; }
+  .btn-primary:hover { background: var(--steel-mid); transform: translateY(-1px); }
+  .btn-secondary {
+    background: transparent;
+    color: var(--steel);
+    border: 1.5px solid var(--steel);
+  }
+  .btn-secondary:hover { background: var(--steel-light); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ── HERO ── */
+  #home {
+    padding-top: clamp(120px, 16vw, 180px);
+    padding-bottom: clamp(80px, 10vw, 140px);
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 80px;
+    align-items: start;
+  }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+  }
+  .hero h1 { margin-bottom: 28px; }
+  .hero-lead {
+    font-size: 1.15rem;
+    line-height: 1.75;
+    color: var(--ink-mid);
+    margin-bottom: 40px;
+    max-width: 580px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .hero-aside {
+    border-left: 3px solid var(--steel);
+    padding-left: 28px;
+    margin-top: 16px;
+  }
+  .hero-stat {
+    margin-bottom: 36px;
+  }
+  .hero-stat:last-child { margin-bottom: 0; }
+  .hero-stat-number {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--steel);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .hero-stat-label {
+    font-size: 0.85rem;
+    color: var(--ink-light);
+    font-weight: 400;
+  }
+  .hero-bg-text {
+    position: absolute;
+    right: -20px;
+    bottom: -40px;
+    font-family: var(--font-display);
+    font-size: clamp(120px, 20vw, 240px);
+    font-weight: 700;
+    color: var(--paper-dark);
+    opacity: 0.5;
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+    z-index: 0;
+  }
+  .hero > .container { position: relative; z-index: 1; }
+
+  /* ── NOT A TRADING COMPANY BANNER ── */
+  .banner-notrade {
+    background: var(--steel);
+    color: #fff;
+    padding: 20px var(--gap);
+    text-align: center;
+  }
+  .banner-notrade p {
+    color: rgba(255,255,255,0.9);
+    margin: 0;
+    font-size: 0.9rem;
+    letter-spacing: 0.03em;
+  }
+  .banner-notrade strong { color: #fff; }
+
+  /* ── PROBLEM ── */
+  #problem { background: var(--paper-warm); }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .problem-list { list-style: none; }
+  .problem-list li {
+    display: flex;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-mid);
+    font-size: 1rem;
+  }
+  .problem-list li:first-child { border-top: 1px solid var(--rule); }
+  .problem-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--rust);
+    letter-spacing: 0.1em;
+    margin-top: 3px;
+    flex-shrink: 0;
+    width: 28px;
+  }
+  .problem-answer {
+    background: var(--steel);
+    color: #fff;
+    padding: 40px;
+    border-radius: 2px;
+  }
+  .problem-answer h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 16px;
+  }
+  .problem-answer p { color: rgba(255,255,255,0.82); font-size: 0.95rem; }
+  .problem-answer .answer-tag {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 12px;
+  }
+
+  /* ── SMALL BATCH ── */
+  #small-batch { background: var(--paper); }
+  .sb-headline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-bottom: 60px;
+    align-items: end;
+  }
+  .sb-table { width: 100%; border-collapse: collapse; }
+  .sb-table th {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    padding: 10px 16px;
+    text-align: left;
+    border-bottom: 2px solid var(--ink);
+  }
+  .sb-table td {
+    padding: 16px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 0.95rem;
+    color: var(--ink-mid);
+  }
+  .sb-table tr:last-child td { border-bottom: none; }
+  .sb-table .td-yong {
+    color: var(--steel);
+    font-weight: 500;
+  }
+  .sb-table .td-strike { color: var(--ink-faint); text-decoration: line-through; }
+  .sb-callout {
+    margin-top: 40px;
+    border-left: 4px solid var(--rust);
+    padding: 20px 28px;
+    background: var(--paper-warm);
+  }
+  .sb-callout p { color: var(--ink); font-weight: 500; margin: 0; }
+
+  /* ── SECOND SUPPLIER ── */
+  #second-supplier { background: var(--paper-dark); }
+  .ss-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .ss-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 32px;
+    border-radius: 2px;
+  }
+  .ss-card-icon {
+    width: 40px; height: 40px;
+    background: var(--steel-light);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+  .ss-card-icon svg { width: 20px; height: 20px; color: var(--steel); }
+  .ss-card h3 { font-size: 1rem; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+  .ss-card p { font-size: 0.9rem; color: var(--ink-light); margin: 0; }
+  .ss-main h2 { margin-bottom: 16px; }
+  .ss-main > p { margin-bottom: 32px; }
+
+  /* ── CAPABILITIES ── */
+  #capabilities { background: var(--paper); }
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 48px 0;
+  }
+  .cap-cell {
+    background: var(--paper);
+    padding: 32px 28px;
+  }
+  .cap-cell-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+  .cap-cell-value {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--steel);
+    margin-bottom: 6px;
+  }
+  .cap-cell-desc { font-size: 0.85rem; color: var(--ink-light); }
+  .mat-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; }
+  .mat-tag {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding: 6px 14px;
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    color: var(--ink-mid);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── HOW WE WORK ── */
+  #how { background: var(--paper-warm); }
+  .steps { position: relative; padding-left: 40px; }
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 10px; top: 20px; bottom: 20px;
+    width: 1px;
+    background: var(--rule);
+  }
+  .step {
+    position: relative;
+    padding: 28px 0 28px 32px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .step:last-child { border-bottom: none; }
+  .step-dot {
+    position: absolute;
+    left: -40px;
+    top: 34px;
+    width: 20px; height: 20px;
+    background: var(--paper-warm);
+    border: 2px solid var(--steel);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-dot-inner {
+    width: 6px; height: 6px;
+    background: var(--steel);
+    border-radius: 50%;
+  }
+  .step-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    color: var(--steel-mid);
+    margin-bottom: 6px;
+  }
+  .step h3 { font-size: 1.05rem; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
+  .step p { font-size: 0.9rem; color: var(--ink-light); margin: 0; }
+  .how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .how-aside {
+    position: sticky;
+    top: 100px;
+  }
+  .how-aside h2 { margin-bottom: 20px; }
+  .commit-box {
+    margin-top: 40px;
+    padding: 32px;
+    background: var(--steel);
+    color: #fff;
+    border-radius: 2px;
+  }
+  .commit-box h3 { color: #fff; font-size: 1rem; margin-bottom: 12px; }
+  .commit-box p { color: rgba(255,255,255,0.78); font-size: 0.88rem; margin: 0; }
+
+  /* ── RISK REVERSAL ── */
+  #risk { background: var(--paper); }
+  .risk-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .risk-cell {
+    background: var(--paper);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .risk-icon {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .risk-cell h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 8px; }
+  .risk-cell p { font-size: 0.8rem; color: var(--ink-light); margin: 0; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--paper-dark); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .about-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 40px;
+    position: sticky;
+    top: 100px;
+  }
+  .about-photo {
+    width: 100%;
+    aspect-ratio: 4/5;
+    background: var(--paper-dark);
+    border: 1px solid var(--rule);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .about-photo-placeholder {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-align: center;
+    padding: 20px;
+  }
+  .about-name {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .about-title {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-light);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .about-detail {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+  }
+  .about-detail-label {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    width: 72px;
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+  .about-content h2 { margin-bottom: 16px; }
+  .about-content p { margin-bottom: 20px; font-size: 1rem; }
+  .quote-block {
+    border-left: 4px solid var(--steel);
+    padding: 20px 28px;
+    background: var(--paper);
+    margin: 32px 0;
+  }
+  .quote-block p {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--paper-warm); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 400px;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-main h2 { margin-bottom: 16px; }
+  .contact-main > p { margin-bottom: 40px; }
+  .what-to-send { list-style: none; }
+  .what-to-send li {
+    display: flex;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--rule);
+    align-items: start;
+  }
+  .what-to-send li:first-child { border-top: 1px solid var(--rule); }
+  .wts-icon {
+    width: 36px; height: 36px;
+    background: var(--steel-light);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+  }
+  .wts-text h3 { font-size: 0.9rem; font-weight: 500; margin-bottom: 4px; }
+  .wts-text p { font-size: 0.85rem; color: var(--ink-light); margin: 0; }
+  .contact-aside {
+    position: sticky;
+    top: 100px;
+  }
+  .contact-box {
+    background: var(--steel);
+    padding: 40px;
+    color: #fff;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .contact-box h3 { font-family: var(--font-display); font-size: 1.4rem; color: #fff; margin-bottom: 8px; }
+  .contact-box p { color: rgba(255,255,255,0.75); font-size: 0.9rem; margin-bottom: 24px; }
+  .contact-email {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: #fff;
+    letter-spacing: 0.04em;
+    word-break: break-all;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    display: block;
+  }
+  .contact-channels { list-style: none; }
+  .contact-channels li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    font-size: 0.85rem;
+  }
+  .contact-channels li:last-child { border-bottom: none; }
+  .contact-channels .ch-name { color: rgba(255,255,255,0.6); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-channels .ch-val { color: #fff; font-family: var(--font-mono); font-size: 0.8rem; }
+  .response-badge {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+  }
+  .response-dot {
+    width: 8px; height: 8px;
+    background: #2e9e5a;
+    border-radius: 50%;
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* ── FAQ ── */
+  #faq { background: var(--paper); }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 60px;
+  }
+  .faq-item {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .faq-q {
+    font-weight: 500;
+    color: var(--ink);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+  }
+  .faq-a { font-size: 0.9rem; color: var(--ink-light); margin: 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    padding: 48px var(--gap);
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  .footer-tagline { font-size: 0.8rem; margin-top: 4px; }
+  .footer-links { display: flex; gap: 28px; list-style: none; }
+  .footer-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: #fff; }
+  .footer-copy { font-size: 0.75rem; }
+
+  /* ── ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-grid, .problem-grid, .ss-grid, .how-grid,
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-aside { display: flex; gap: 40px; flex-wrap: wrap; border-left: none;
+      padding-left: 0; border-top: 2px solid var(--steel); padding-top: 28px; }
+    .cap-grid { grid-template-columns: 1fr 1fr; }
+    .risk-grid { grid-template-columns: repeat(3, 1fr); }
+    .faq-grid { grid-template-columns: 1fr; }
+    .sb-headline { grid-template-columns: 1fr; gap: 32px; }
+    .how-aside { position: static; }
+    .about-card { position: static; }
+    .contact-aside { position: static; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 600px) {
+    .cap-grid { grid-template-columns: 1fr; }
+    .risk-grid { grid-template-columns: 1fr 1fr; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">YONG</a>
+    <ul class="nav-links">
+      <li><a href="#small-batch">Small Batch</a></li>
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact" class="nav-cta">Get Assessment</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-text">YONG</div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero">
+        <div class="hero-eyebrow">Small-Batch Custom Manufacturing · China</div>
+        <h1>One contact.<br>Direct factory.<br>Real answers<br>within 24 hours.</h1>
+        <p class="hero-lead">YONG connects European industrial companies with a verified factory in the Shanghai region — specialising in custom, small-batch components. No trading company. No markup. No forwarded emails.</p>
+        <div class="hero-actions">
+          <a href="mailto:yong@yongmfg.com" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Send Your Drawing
+          </a>
+          <a href="#how" class="btn btn-secondary">See How We Work</a>
+        </div>
+      </div>
+      <div class="hero-aside">
+        <div class="hero-stat">
+          <div class="hero-stat-number">24h</div>
+          <div class="hero-stat-label">Full assessment after receiving your drawing</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">1mm–16mm</div>
+          <div class="hero-stat-label">Wire diameter range, cold-coiled springs</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-number">10 yrs</div>
+          <div class="hero-stat-label">Factory experience, Shanghai Region, China</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NOT A TRADING COMPANY BANNER -->
+<div class="banner-notrade">
+  <p><strong>We are not a trading company.</strong> No inventory markup. No middleman. One person with direct factory access — accountable for every answer we give you.</p>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid reveal">
+      <div>
+        <div class="section-label">The problem</div>
+        <h2>Why custom parts from China go wrong</h2>
+        <p>Most failures aren't manufacturing problems. They are communication problems.</p>
+        <ul class="problem-list">
+          <li><span class="problem-num">01</span><span>Drawing sent. Quote received. Tolerance issue found — after samples arrived.</span></li>
+          <li><span class="problem-num">02</span><span>Supplier said 2 weeks. Now it's 6. No explanation given.</span></li>
+          <li><span class="problem-num">03</span><span>You needed 200 pieces. They said minimum 2,000. You moved on.</span></li>
+          <li><span class="problem-num">04</span><span>Something went wrong. You're emailing a sales rep who's emailing a factory that isn't replying.</span></li>
+        </ul>
+      </div>
+      <div class="problem-answer">
+        <div class="answer-tag">The YONG difference</div>
+        <h3>We translate requirements — not just language.</h3>
+        <p>A translator converts words. A partner understands intent. We review your drawing, flag potential issues, confirm material availability, and give you a realistic timeline — before you've committed to anything.</p>
+        <br>
+        <p>When something changes, you hear from us first.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SMALL BATCH -->
+<section id="small-batch">
+  <div class="container">
+    <div class="sb-headline reveal">
+      <div>
+        <div class="section-label">Small batch · Our speciality</div>
+        <h2>Built for the orders that larger suppliers decline</h2>
+      </div>
+      <div>
+        <p>High-volume factories have minimum order quantities that make prototyping and low-volume production uneconomical. That gap is exactly what YONG is designed to fill.</p>
+      </div>
+    </div>
+    <table class="sb-table reveal">
+      <thead>
+        <tr>
+          <th>Order type</th>
+          <th>Typical MOQ elsewhere</th>
+          <th>What YONG supports</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Prototype / first sample</strong></td>
+          <td class="td-strike">500 — 2,000 pieces</td>
+          <td class="td-yong">Sample run — no volume minimum</td>
+        </tr>
+        <tr>
+          <td><strong>Design validation batch</strong></td>
+          <td class="td-strike">1,000+ pieces</td>
+          <td class="td-yong">100 — 300 pieces typical</td>
+        </tr>
+        <tr>
+          <td><strong>Low-volume production</strong></td>
+          <td class="td-strike">2,000+ pieces</td>
+          <td class="td-yong">200 — 500 pieces</td>
+        </tr>
+        <tr>
+          <td><strong>Urgent replacement order</strong></td>
+          <td class="td-strike">Often declined</td>
+          <td class="td-yong">Assessed individually — we try</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="sb-callout reveal">
+      <p>Small-batch orders are not a compromise for us. They are what we are built for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECOND SUPPLIER -->
+<section id="second-supplier">
+  <div class="container">
+    <div class="ss-grid reveal">
+      <div class="ss-main">
+        <div class="section-label">Second supplier positioning</div>
+        <h2>You don't have to replace your current supplier</h2>
+        <p>Many European industrial companies aren't looking to switch their primary supplier. They're looking for something more specific: a reliable backup for the orders their main supplier won't take.</p>
+        <p>Your primary supplier handles volume. YONG handles everything else.</p>
+      </div>
+      <div>
+        <div style="display:grid; gap:16px;">
+          <div class="ss-card">
+            <div class="ss-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+            </div>
+            <h3>Prototype projects</h3>
+            <p>50–200 pieces to validate a design before committing to production volume.</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <h3>Urgent orders</h3>
+            <p>Your primary supplier has a lead time problem. We assess whether we can move faster.</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Backup supplier support</h3>
+            <p>Supply chain risk management — a second verified source for critical components.</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <h3>Non-standard specifications</h3>
+            <p>Your current supplier said no. We look at it properly before deciding.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">What we manufacture</div>
+      <h2>Custom Cold-Coiled Springs</h2>
+      <p style="max-width:560px">Our manufacturing partner has been producing cold-coiled springs for industrial clients for over 10 years. They handle what standard catalogues don't.</p>
+    </div>
+    <div class="cap-grid reveal">
+      <div class="cap-cell">
+        <div class="cap-cell-label">Wire diameter range</div>
+        <div class="cap-cell-value">1 — 16mm</div>
+        <div class="cap-cell-desc">Covers the vast majority of industrial spring applications</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell-label">Factory experience</div>
+        <div class="cap-cell-value">10+ years</div>
+        <div class="cap-cell-desc">Industrial and automation clients, Shanghai Region</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell-label">First assessment</div>
+        <div class="cap-cell-value">24 hours</div>
+        <div class="cap-cell-desc">Feasibility, material, timeline and pricing</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell-label">Compression springs</div>
+        <div class="cap-cell-value">1 — 16mm</div>
+        <div class="cap-cell-desc">Machinery, automation, hydraulic systems, molds</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell-label">Extension springs</div>
+        <div class="cap-cell-value">1 — 12mm</div>
+        <div class="cap-cell-desc">Robotics, mechanical assemblies, medical</div>
+      </div>
+      <div class="cap-cell">
+        <div class="cap-cell-label">Torsion springs · Speciality</div>
+        <div class="cap-cell-value">1 — 16mm+</div>
+        <div class="cap-cell-desc">Large-diameter non-standard torsion springs — a specific strength of this factory</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <h3 style="margin-bottom:12px;font-size:0.9rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink-light)">Materials</h3>
+      <div class="mat-list">
+        <span class="mat-tag">Carbon Steel · 65Mn</span>
+        <span class="mat-tag">Carbon Steel · 60Si2MnA</span>
+        <span class="mat-tag">Stainless · 304</span>
+        <span class="mat-tag">Stainless · 316</span>
+        <span class="mat-tag">Alloy Steel</span>
+        <span class="mat-tag">Copper Alloy</span>
+        <span class="mat-tag">Toll Processing (Customer-Supplied Material)</span>
+        <span class="mat-tag">Special Materials on Request</span>
+      </div>
+      <p style="margin-top:16px;font-size:0.85rem;color:var(--ink-light)">Materials sourced to your drawing specification. Fixed supplier relationships ensure batch consistency. Material certificates available on every order. Toll processing accepted — we work with your supplied material.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY -->
+<section id="quality" style="background:var(--paper-dark);padding-top:clamp(80px,10vw,140px);padding-bottom:clamp(80px,10vw,140px);padding-left:var(--gap);padding-right:var(--gap)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start" class="reveal">
+      <div>
+        <div class="section-label">Quality &amp; Testing</div>
+        <h2>How we control quality</h2>
+        <p>For high-requirement applications, we don't move to full production until samples have passed inspection. For every batch, we apply the same discipline.</p>
+        <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px">
+          <div style="display:flex;gap:16px;align-items:start">
+            <div style="width:36px;height:36px;background:var(--steel-light);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">📐</div>
+            <div><h3 style="font-size:0.95rem;font-weight:500;margin-bottom:4px">Drawing-based control</h3><p style="font-size:0.88rem;color:var(--ink-light);margin:0">Every spring is inspected against your drawing specification. Tolerance control is our baseline, not an upgrade.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:start">
+            <div style="width:36px;height:36px;background:var(--steel-light);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">🔬</div>
+            <div><h3 style="font-size:0.95rem;font-weight:500;margin-bottom:4px">Material certification</h3><p style="font-size:0.88rem;color:var(--ink-light);margin:0">Material inspection certificates provided on request. Fixed supplier relationships mean consistent incoming material quality.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:start">
+            <div style="width:36px;height:36px;background:var(--steel-light);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">⚡</div>
+            <div><h3 style="font-size:0.95rem;font-weight:500;margin-bottom:4px">Fatigue life testing</h3><p style="font-size:0.88rem;color:var(--ink-light);margin:0">For applications requiring cycle life validation, we conduct fatigue life testing before batch production approval — a capability most small factories don't offer.</p></div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:start">
+            <div style="width:36px;height:36px;background:var(--steel-light);border-radius:2px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1rem">🏭</div>
+            <div><h3 style="font-size:0.95rem;font-weight:500;margin-bottom:4px">Factory audit welcome</h3><p style="font-size:0.88rem;color:var(--ink-light);margin:0">Customer visits and third-party inspections are accepted without restriction. We have nothing to hide.</p></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--steel);color:#fff;padding:40px;border-radius:2px;margin-bottom:24px">
+          <div style="font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:12px">Our quality process</div>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:16px;align-items:start">
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px;flex-shrink:0">01</span>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.85)">High-requirement orders: small-batch sample run first</span>
+            </div>
+            <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:16px;align-items:start">
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px;flex-shrink:0">02</span>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.85)">Dimensional inspection and testing against drawing</span>
+            </div>
+            <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:16px;align-items:start">
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px;flex-shrink:0">03</span>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.85)">Random sampling inspection during batch production</span>
+            </div>
+            <div style="padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.1);display:flex;gap:16px;align-items:start">
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px;flex-shrink:0">04</span>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.85)">Material inspection on incoming raw material</span>
+            </div>
+            <div style="padding:16px 0;display:flex;gap:16px;align-items:start">
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px;flex-shrink:0">05</span>
+              <span style="font-size:0.88rem;color:rgba(255,255,255,0.85)">Fatigue life testing for cycle-critical applications</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:20px 24px;background:var(--paper);border:1px solid var(--rule);font-size:0.85rem;color:var(--ink-mid)">
+          <strong style="color:var(--ink)">On delivery commitments:</strong> Once we give you a lead time, we hold to it. We only commit to timelines we can meet — and if something changes, you hear from us before it becomes a problem.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE WORK -->
+<section id="how">
+  <div class="container">
+    <div class="how-grid">
+      <div class="how-aside reveal">
+        <div class="section-label">Process</div>
+        <h2>From drawing to delivery</h2>
+        <p>We've designed our process to be the opposite of a black box — transparent at every step, with proactive updates before you have to ask.</p>
+        <div class="commit-box">
+          <h3>Our commitment</h3>
+          <p>If your drawing is outside our capability or the timeline you need isn't achievable, we tell you in our first response. We would rather give you an honest answer that loses the order than an optimistic one that damages your project.</p>
+        </div>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 01</div>
+          <h3>Send your enquiry</h3>
+          <p>Email your drawing, photo, or description. No forms. No sales portal. Direct.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 02 · Within 24 hours</div>
+          <h3>Technical assessment</h3>
+          <p>We review with the factory: feasibility, material, tolerances, timeline. Issues flagged now — not after production begins.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 03</div>
+          <h3>Full quote</h3>
+          <p>Feasibility, recommended material, realistic lead time, and clear pricing. No surprises later.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 04 · 3 days — 4 weeks</div>
+          <h3>Sample production</h3>
+          <p>Factory produces to your drawing. We inspect dimensionally before shipping. Photos sent with every sample batch.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 05</div>
+          <h3>Iteration if needed</h3>
+          <p>If dimensions need adjusting, we go back immediately. Multiple revision rounds are normal and expected at no extra charge.</p>
+        </div>
+        <div class="step">
+          <div class="step-dot"><div class="step-dot-inner"></div></div>
+          <div class="step-num">STEP 06 · 2 — 6 weeks</div>
+          <h3>Production and delivery</h3>
+          <p>After sample sign-off, production begins. DDP to your door available — no customs surprises.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISK REVERSAL -->
+<section id="risk" style="padding-top:0">
+  <div class="container">
+    <div class="section-label reveal">First order risk reduction</div>
+    <h2 class="reveal" style="margin-bottom:40px">How we reduce the risk of working with us for the first time</h2>
+    <div class="risk-grid reveal">
+      <div class="risk-cell">
+        <span class="risk-icon">📦</span>
+        <h3>Start with samples only</h3>
+        <p>No production commitment until you've tested and approved.</p>
+      </div>
+      <div class="risk-cell">
+        <span class="risk-icon">🎥</span>
+        <h3>Video factory walkthrough</h3>
+        <p>See the equipment and meet the owner before placing any order.</p>
+      </div>
+      <div class="risk-cell">
+        <span class="risk-icon">⚠️</span>
+        <h3>Early issue flagging</h3>
+        <p>Drawing problems flagged before production — not after.</p>
+      </div>
+      <div class="risk-cell">
+        <span class="risk-icon">🔄</span>
+        <h3>Free iteration</h3>
+        <p>Sample revisions due to our misunderstanding are on us.</p>
+      </div>
+      <div class="risk-cell">
+        <span class="risk-icon">🔍</span>
+        <h3>Third-party inspection</h3>
+        <p>SGS or your preferred inspector supported on any order.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-photo">
+          <div class="about-photo-placeholder">Photo coming soon<br>— factory floor</div>
+        </div>
+        <div class="about-name">YONG</div>
+        <div class="about-title">Manufacturing Partner</div>
+        <div class="about-detail">
+          <span class="about-detail-label">Based</span>
+          <span>Shanghai Region, China</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Focus</span>
+          <span>Custom industrial components</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Markets</span>
+          <span>Germany, Italy, Netherlands</span>
+        </div>
+        <div class="about-detail">
+          <span class="about-detail-label">Factory</span>
+          <span>Nantong, Jiangsu · 1hr from Shanghai Pudong</span>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-label">About</div>
+        <h2>Why YONG exists</h2>
+        <p>China produces some of the world's most capable custom manufacturing. Walk into the spring factory in Nantong — in the heart of China's Yangtze River Delta manufacturing cluster, one hour from Shanghai — and you will find machines that have been running for a decade, workers who know the material behaviour of 65Mn steel by touch, and an owner who will tell you immediately whether your drawing is achievable or not.</p>
+        <p>The problem is that this factory has never had a way to communicate that capability to a procurement manager in Stuttgart or Milan. Not because of language — there are translators. But because of something harder to fix: the ability to have a real engineering conversation across a cultural and logistical gap.</p>
+        <div class="quote-block">
+          <p>"That gap is what YONG is built to close."</p>
+        </div>
+        <p>I work in AI and technology systems. My day job is building systems that make complex processes clear — removing noise so the right information reaches the right person. Applied to manufacturing, that means one thing: making sure what you need and what the factory can deliver are actually the same thing, before production starts.</p>
+        <p>I am not a manufacturing engineer. But I have spent time on the factory floor. I know what the equipment can do. I know where the constraints are. When I give you a timeline, it comes from that knowledge — not from a sales team's optimism.</p>
+        <p style="font-style:italic;color:var(--ink-light)">YONG starts with springs. If we can make the process work reliably here, the same approach works for any custom industrial component.</p>
+        <div style="margin-top:24px;padding:20px 24px;background:var(--paper-warm);border:1px solid var(--rule);font-size:0.88rem;color:var(--ink-mid)"><strong style="color:var(--ink)">Getting here:</strong> The factory is in Nantong, Jiangsu — part of the Yangtze River Delta industrial cluster. Direct high-speed rail from Shanghai Hongqiao station takes under 40 minutes. Both Shanghai Pudong and Hongqiao airports have direct international connections from major European hubs.</div>
+        <div style="margin-top:32px">
+          <a href="mailto:yong@yongmfg.com" class="btn btn-primary">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-main reveal">
+        <div class="section-label">Contact</div>
+        <h2>Send us your drawing</h2>
+        <p>You don't need a complete specification to reach out. Here's what helps us give you the most useful first response:</p>
+        <ul class="what-to-send">
+          <li>
+            <div class="wts-icon">📐</div>
+            <div class="wts-text">
+              <h3>A drawing or CAD file</h3>
+              <p>DXF, PDF, STEP all work. Fastest path to an accurate quote.</p>
+            </div>
+          </li>
+          <li>
+            <div class="wts-icon">📷</div>
+            <div class="wts-text">
+              <h3>A sample or photo</h3>
+              <p>A clear photo with approximate dimensions is a perfectly good start.</p>
+            </div>
+          </li>
+          <li>
+            <div class="wts-icon">🔢</div>
+            <div class="wts-text">
+              <h3>A part number or catalogue reference</h3>
+              <p>We can often reverse-engineer the spec from an existing reference.</p>
+            </div>
+          </li>
+          <li>
+            <div class="wts-icon">💬</div>
+            <div class="wts-text">
+              <h3>Just a description</h3>
+              <p>Application, rough dimensions, quantity. We'll ask the right questions.</p>
+            </div>
+          </li>
+          <li>
+            <div class="wts-icon">💰</div>
+            <div class="wts-text">
+              <h3>A quote you're not happy with</h3>
+              <p>Send it. We'll tell you honestly whether we can do better.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-aside reveal">
+        <div class="contact-box">
+          <h3>Ready to get started?</h3>
+          <p>Send your drawing and we'll come back with a real assessment — not a form reply.</p>
+          <span class="contact-email">yong@yongmfg.com</span>
+          <ul class="contact-channels">
+            <li>
+              <span class="ch-name">Email</span>
+              <span class="ch-val">Within 24 hours</span>
+            </li>
+            <li>
+              <span class="ch-name">LinkedIn</span>
+              <span class="ch-val">Within 24 hours</span>
+            </li>
+            <li>
+              <span class="ch-name">Video call</span>
+              <span class="ch-val">By appointment</span>
+            </li>
+          </ul>
+        </div>
+        <div class="response-badge">
+          <div class="response-dot"></div>
+          <span>Typically responding within 24 hours on business days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="padding-top:0;padding-bottom:clamp(80px,10vw,140px)">
+  <div class="container">
+    <h2 class="reveal" style="margin-bottom:48px">Common questions before a first order</h2>
+    <div class="faq-grid reveal">
+      <div class="faq-item">
+        <p class="faq-q">What is your minimum order quantity?</p>
+        <p class="faq-a">It depends on spring size and complexity. For small-diameter springs, 200–500 pieces is typical. We give you a specific number after seeing your drawing — not a standard answer.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Are you a trading company?</p>
+        <p class="faq-a">No. YONG is a single person with a direct relationship with one verified factory. There is no markup on materials and no intermediary between your enquiry and the factory floor.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can I visit the factory?</p>
+        <p class="faq-a">Yes. Factory visits are welcome. If you cannot travel, we offer video walkthroughs — you can see the equipment and meet the owner directly.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">What if the samples aren't right?</p>
+        <p class="faq-a">We iterate. Sample revision due to a misunderstanding of your specification is part of the process — not an extra cost. We move fast on revisions.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Do you handle shipping and import duties?</p>
+        <p class="faq-a">Yes. We can ship DDP (Delivered Duty Paid) so there are no surprises at customs. We can also work with your freight forwarder if you prefer.</p>
+      </div>
+      <div class="faq-item">
+        <p class="faq-q">Can you match a sample I already have?</p>
+        <p class="faq-a">Often yes. Send us the sample or clear photos with measurements. We will assess feasibility and give you a direct answer — usually within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">YONG</div>
+      <div class="footer-tagline">Small-Batch Custom Manufacturing · Shanghai Region, China</div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#capabilities">Capabilities</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="footer-copy">yong@yongmfg.com</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.getAttribute('id');
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--steel)' : '';
+    });
+  });
+</script>
+</body>
+</html>
